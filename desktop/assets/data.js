@@ -29,7 +29,7 @@
       ex = `<div class="alert bad" style="margin-top:16px"><div><b>${L("Use SDR 6 / PN 20 for hot water", "น้ำร้อนต้องใช้ท่อ SDR 6 / PN 20")}</b>${L("SDR 11 / PN 10 is only good to 60 °C.", "SDR 11 / PN 10 ใช้ได้ถึง 60 °C")}</div></div>`;
       tab = T([L("Size", "ขนาด"), "41–60 °C", "61–80 °C"], D.hot.map(x => `<tr${cur(x)}><td><b>${rng(x)}</b></td><td>${x[2]} mm</td><td>${x[3]} mm</td></tr>`).join(""));
     } else {
-      t = band(D.cond, S.od)[2 + S.out]; sub = L("Air-conditioner drain, 13 °C water", "ท่อน้ำทิ้งแอร์ น้ำ 13 °C");
+      t = band(D.cond, S.od)[2 + S.out]; sub = L(`Air-conditioner drain, 13 °C water, air at ${S.out ? 38 : 35} °C and 85 %RH`, `ท่อน้ำทิ้งแอร์ น้ำ 13 °C อากาศ ${S.out ? 38 : 35} °C / 85 %RH`);
       tab = T([L("Size", "ขนาด"), L("Indoors", "ในอาคาร"), L("Outdoors", "นอกอาคาร")], D.cond.map(x => `<tr${cur(x)}><td><b>${rng(x)}</b></td><td>${x[2]} mm</td><td>${x[3]} mm</td></tr>`).join(""));
     }
     $("ihero").innerHTML = `<div class="res"><div><span class="flabel">${L("Insulation for", "ฉนวนสำหรับ")} ø${S.od} ${INCH[S.od]}</span><div class="bigv" style="margin-top:10px">${t}<small>mm</small></div><p class="muted" style="margin:10px 0 0">${sub}</p></div><div class="kv">${ex}</div></div>`; $("itab").innerHTML = tab;
@@ -96,7 +96,7 @@
     const solid = S.pipe !== "f", mk = (o, d) => solid && +o === 40 && Q.FIX40[d];
     $("scap").textContent = PNAME[S.pipe] + L(" · columns are Δt in K", " · หัวคอลัมน์คือ Δt หน่วย K");
     $("supT").innerHTML = `<tr><th>Δt</th>${Q.DT.map(d => `<th>${d}</th>`).join("")}</tr>` + sz.map(o => `<tr data-od="${o}" class="${o === S.sod ? "on" : ""}"><td><b>ø${o}</b>${solid && o === 125 ? "<sup>‡</sup>" : ""}</td>${A[o].map((v, i) => `<td${o === S.sod && i === r.i ? ' class="hit"' : ""}>${v}${mk(o, Q.DT[i]) ? "<sup>†</sup>" : ""}</td>`).join("")}</tr>`).join("");
-    $("snote").innerHTML = !solid ? "" : L("† The printed catalogue shows 110, 110, 100, 95 for ø40. That is wider than at 30 K, so the ø32 spacing is used until ARROW confirms.", "† ในแคตตาล็อก ø40 พิมพ์ว่า 110, 110, 100, 95 ซึ่งห่างกว่าหรือเท่ากับที่ 30 K จึงใช้ระยะของ ø32 ไปก่อน รอ ARROW ยืนยัน") + (sz.includes(125) ? "<br>" + L("‡ ø125 is not in the catalogue table. The ø110 spacing is used.", "‡ ø125 ไม่มีในตารางแคตตาล็อก ใช้ระยะของ ø110") : "");
+    $("snote").innerHTML = !solid ? "" : L("† The printed catalogue shows 110, 110, 100, 95 for ø40. These are the ø50 figures, and at 40–50 K they are wider than at 30 K (100). The ø32 spacing is used until ARROW confirms.", "† ในแคตตาล็อก ø40 พิมพ์ว่า 110, 110, 100, 95 ซึ่งเป็นค่าเดียวกับ ø50 และที่ 40–50 K ห่างกว่าที่ 30 K (100) จึงใช้ระยะของ ø32 ไปก่อน รอ ARROW ยืนยัน") + (sz.includes(125) ? "<br>" + L("‡ ø125 is not in the catalogue table. The ø110 spacing is used.", "‡ ø125 ไม่มีในตารางแคตตาล็อก ใช้ระยะของ ø110") : "");
   }
   function render() { P.store.set("arrow_web_tech", S); on("tab", S.tab); TABS.forEach(k => $("p-" + k).hidden = k !== S.tab); ({ chem, life, support, ins, paint })[S.tab](); }
   const click = (id, k, n) => $(id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { S[k] = n ? +b.dataset.v : b.dataset.v; render(); } });
@@ -105,5 +105,6 @@
   [["lt", life], ["lp", life], ["sti", support], ["stw", support], ["sl", support]].forEach(([k, f]) => $(k).addEventListener("input", e => { S[k] = e.target.value; P.store.set("arrow_web_tech", S); f(); }));
   $("q").value = S.q; $("q").addEventListener("input", e => { S.q = e.target.value; P.store.set("arrow_web_tech", S); chem(); });
   $("pl").addEventListener("input", e => { S.pl = e.target.value; paint(); }); $("pi").addEventListener("input", e => { S.pi = e.target.value; paint(); });
+  window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { S.tab = t; render(); } });
   document.addEventListener("langchange", render);
 })();

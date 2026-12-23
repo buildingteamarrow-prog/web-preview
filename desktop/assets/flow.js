@@ -29,7 +29,7 @@
     P.store.set("arrow_web_flow", S);
     const c = P.flow(S), b = P.vBand(c.v), dp = c.dp / 1000;
     $("big").innerHTML = `<span class="tag ${b}">${L(...VT[b])}</span><div class="bigv" style="margin-top:14px">${c.ok ? fmt(c.v, 2) : "—"}<small>m/s</small></div>
-      <div class="meter"><i style="left:${Math.min(100, Math.max(0, (c.v || 0) / 4 * 100))}%"></i></div><div class="mscale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4 m/s</span></div>`;
+      <div class="meter"><i style="left:${Math.min(100, Math.max(0, (c.v || 0) / 4 * 100))}%"></i></div><div class="mscale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4 m/s</span></div>` + (S.sdr === 11 && S.temp > 60 ? `<div class="alert bad" style="margin-top:18px"><div><b>${L("Use SDR 6 or Fiber above 60 °C", "น้ำเกิน 60 °C ต้องใช้ SDR 6 หรือ Fiber")}</b>${L("SDR 11 / PN 10 is made for 3–60 °C.", "SDR 11 / PN 10 ใช้ได้ที่ 3–60 °C")}</div></div>` : "");
     if ($("bigLoss")) $("bigLoss").innerHTML = c.ok ? `<b>${dpF(dp)}</b> kPa/m` : "";   // mobile version
     const st = (k, v, u) => `<div class="stat"><span>${k}</span><b>${v}<small>${u}</small></b></div>`;
     $("stats").innerHTML = st(L("Pressure loss", "แรงดันสูญเสีย"), c.ok ? dpF(dp) : "—", "kPa/m") + st(L("Flow", "อัตราการไหล"), c.ok ? fmt(c.Q * 1000, 2) : "—", "L/s") +
@@ -65,8 +65,9 @@
   }
   const click = (id, fn) => $(id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { fn(b.dataset.v); inputs(); render(); } });
   click("sdr", v => S.sdr = +v); click("sizes", v => S.od = +v); click("temp", v => S.temp = +v);
-  click("mode", m => { if (m === S.mode) return; const c = P.flow(S); if (c.ok) { if (m === "v") S.v = String(+(c.v / P.VU[S.vu].f).toFixed(3)); else S.q = String(+(c.Q / P.QU[S.qu].f).toFixed(P.QU[S.qu].d)); } S.mode = m; });
-  click("units", u => { const q = S.mode === "q", U = q ? P.QU : P.VU, a = q ? "q" : "v", k = q ? "qu" : "vu", x = parseFloat(S[a]); if (x > 0) S[a] = String(+(x * U[S[k]].f / U[u].f).toFixed(U[u].d + 1)); S[k] = u; });
+  const sig = x => String(+x.toPrecision(5));                    // keeps small flows exact when the unit or mode changes
+  click("mode", m => { if (m === S.mode) return; const c = P.flow(S); if (c.ok) { if (m === "v") S.v = sig(c.v / P.VU[S.vu].f); else S.q = sig(c.Q / P.QU[S.qu].f); } S.mode = m; });
+  click("units", u => { const q = S.mode === "q", U = q ? P.QU : P.VU, a = q ? "q" : "v", k = q ? "qu" : "vu", x = parseFloat(S[a]); if (x > 0) S[a] = sig(x * U[S[k]].f / U[u].f); S[k] = u; });
   $("val").addEventListener("input", e => { S[S.mode] = e.target.value; render(); });
   ["len", "k", "vmax", "lmax"].forEach(i => $(i).addEventListener("input", e => { S[i] = e.target.value; render(); }));
   $("cmp").addEventListener("click", e => { const r = e.target.closest("tr[data-od]"); if (r) { S.od = +r.dataset.od; inputs(); render(); } });

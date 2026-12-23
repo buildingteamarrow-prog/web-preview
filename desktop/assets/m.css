@@ -60,7 +60,7 @@ table.t{font-size:14.5px}table.t th{padding:0 6px 8px;font-size:12px}table.t td{
 #big .bigv{grid-area:1/1/3/2;margin:0!important;font-size:50px}#big .bigv small{font-size:17px;margin-left:5px}
 #big .tag{grid-area:1/2;justify-self:end}#bigLoss,#big p{grid-area:2/2;margin:0!important;text-align:right;font-size:13px;color:var(--muted)}#bigLoss b{font-size:19px;color:var(--ink);letter-spacing:-.02em}
 [data-page=exp] #big p{grid-area:3/1/4/3;text-align:left;font-size:13.5px}#big>p:only-child{grid-area:1/1/2/3;text-align:left;font-size:15px;padding:12px 0}
-#big .meter{grid-area:3/1/4/3;margin:12px 0 4px;height:8px}#big .meter i{width:18px;height:18px;border-width:5px}#big .mscale{display:none}
+#big .alert{grid-column:1/3}#big .meter{grid-area:3/1/4/3;margin:12px 0 4px;height:8px}#big .meter i{width:18px;height:18px;border-width:5px}#big .mscale{display:none}
 #cmp th:nth-child(2),#cmp td:nth-child(2){display:none}#cmp .tag{font-size:12px;padding:3px 9px}#cmp .in{display:none}
 [data-page=exp] .res svg{width:100%;max-width:400px;justify-self:center}
 #listP{overflow-x:auto}#listP table{min-width:620px}#list td:first-child,#list th:first-child{position:sticky;left:-20px;background:#fff;padding-left:8px;text-align:left}
