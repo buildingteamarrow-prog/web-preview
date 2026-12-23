@@ -11,7 +11,7 @@ async function files(fresh) {
   return mem;
 }
 async function part([pack, off, len]) {
-  const r = await fetch(Box.here + pack, { headers: { Range: `bytes=${off}-${off + len - 1}` } });
+  const r = await fetch(Box.here + pack, { cache: "no-store", headers: { Range: `bytes=${off}-${off + len - 1}` } });
   if (!r.ok) throw new Error("pack " + r.status);
   const b = new Uint8Array(await r.arrayBuffer()); return r.status === 206 ? b : b.slice(off, off + len);
 }
@@ -24,8 +24,11 @@ self.addEventListener("fetch", e => {
     try {
       let m = await files(e.request.mode === "navigate");
       if (!m) return e.request.mode === "navigate" ? Response.redirect(Box.here + "?e=key", 302) : new Response("", { status: 403 });
-      const f = m.l[name]; if (!f) return new Response("Not found", { status: 404 });
-      return new Response(await Box.open(m.k, await part(f)), { headers: { "Content-Type": f[3], "Cache-Control": "no-store" } });
+      let f = m.l[name]; if (!f) return new Response("Not found", { status: 404 });
+      let body; for (let i = 0; !body; i++) {                  // weak signal, or the site was updated while open: try again with a fresh list
+        try { body = await Box.open(m.k, await part(f)); } catch (x) { if (i === 3) throw x; await new Promise(r => setTimeout(r, 300 * (i + 1))); m = await files(true).catch(() => null) || m; f = m.l[name] || f; }
+      }
+      return new Response(body, { headers: { "Content-Type": f[3], "Cache-Control": "no-store" } });
     } catch (x) { return new Response("Offline", { status: 503 }); }
   })());
 });
