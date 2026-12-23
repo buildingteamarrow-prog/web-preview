@@ -4,6 +4,7 @@
 "order/mobile.js",
 "order/shop.css",
 "order/shop.js",
+"order/fixes.js",
 "order/vendor/xlsx.full.min.js",
 "order/img/ball_valve.webp",
 "order/img/ball_valve_threaded.webp",
