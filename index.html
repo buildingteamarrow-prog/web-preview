@@ -7,19 +7,47 @@ button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:999px;ba
 <body><form id="f"><h1>เว็บไซต์ฉบับทดลอง</h1><p>ใส่รหัสผ่านที่ได้รับ ใส่ครั้งเดียว เครื่องนี้จะจำไว้</p>
 <input id="p" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-label="รหัสผ่าน" required autofocus><button id="b">เปิดเว็บไซต์</button><p id="m" role="alert"></p>
 <p>ข้อมูลและราคาในเว็บนี้ยังไม่เผยแพร่ ใช้ภายในเท่านั้น ถ้าลองส่งใบสั่งซื้อ ให้ใส่ชื่อผู้สั่งว่า “ทดสอบ” เพราะส่งถึงฝ่ายขายจริง</p></form>
-<script src="box.js"></script><script>
+<script src="box.js?v=2"></script><script>
 (async () => {
-  const $ = i => document.getElementById(i), go = () => location.replace("s/desktop/index.html"), msg = t => { $("m").textContent = t; };
-  if (!("serviceWorker" in navigator) || !crypto.subtle) return msg("เบราว์เซอร์นี้เปิดไม่ได้ กรุณาใช้ Chrome, Edge หรือ Safari (ไม่ใช้โหมดส่วนตัว และไม่เปิดจากในแอป LINE)");
-  const ready = async () => { await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise(r => { navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }); setTimeout(r, 3000); }); };
-  try { const k = await Box.key(); if (k && await Box.list(k).catch(() => 0)) { $("b").disabled = true; msg(""); await ready(); return go(); } } catch (e) {}
+  const $ = i => document.getElementById(i), msg = t => { $("m").textContent = t; }, wait = t => new Promise(r => setTimeout(r, t));
+  const OTHER = "กรุณาคัดลอกลิงก์ไปเปิดใน Chrome หรือ Safari (ไม่ใช้โหมดส่วนตัว และไม่เปิดจากในแอป LINE)";
+  if (!("serviceWorker" in navigator) || !window.crypto || !crypto.subtle || !window.indexedDB) return msg("เบราว์เซอร์นี้เปิดไม่ได้ " + OTHER);
+  /* The site opens only after the worker answers that it can decrypt. No answer: show a message, never reload. */
+  async function ready(raw) {
+    const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+    for (let i = 0; i < 40; i++) {
+      const w = navigator.serviceWorker.controller || reg.active; if (w) w.postMessage({ key: raw });
+      const r = await fetch("s/ping?" + Date.now(), { cache: "no-store" }).then(x => x.json()).catch(() => null);
+      if (r && r.v === 2 && r.ok) return "";
+      if (i === 39) return r ? "K" : reg.active ? "C" : "A";
+      await wait(300);
+    }
+  }
+  async function enter(raw) {
+    let code; try { code = await ready(raw); } catch (e) { code = "R"; }
+    if (!code) return location.replace("s/desktop/index.html");
+    $("b").disabled = false; msg("เครื่องนี้ยังเปิดไม่ได้ " + OTHER + " รหัสอาการ: " + code);
+  }
+  const busy = t => { $("b").textContent = t ? "กำลังเปิด…" : "เปิดเว็บไซต์"; $("b").disabled = !!t; };
   $("f").addEventListener("submit", async e => {
-    e.preventDefault(); $("b").disabled = true; msg("");
+    e.preventDefault(); busy(1); msg("");
     try {
-      const meta = await Box.meta(), k = await Box.derive($("p").value.trim(), meta);
-      try { await Box.list(k); } catch (x) { if (x.name !== "OperationError") throw x; msg("รหัสผ่านไม่ถูกต้อง"); $("b").disabled = false; $("p").select(); return; }
-      await Box.save(k); await ready(); go();
-    } catch (x) { msg("เปิดไม่ได้ ลองเช็คอินเทอร์เน็ตแล้วกดอีกครั้ง"); $("b").disabled = false; }
+      const raw = await Box.derive($("p").value.trim(), await Box.meta());
+      try { await Box.list(await Box.load(raw)); } catch (x) { if (x.name !== "OperationError") throw x; msg("รหัสผ่านไม่ถูกต้อง"); busy(0); $("p").select(); return; }
+      try { sessionStorage.removeItem("auto"); } catch (x) {}
+      await Box.save(raw).catch(() => {}); await enter(raw);
+    } catch (x) { msg("เปิดไม่ได้ ลองเช็คอินเทอร์เน็ตแล้วกดอีกครั้ง"); }
+    busy(0);
   });
+  /* remembered password: open by itself, but not again if that sent us straight back here */
+  let last = 0; try { last = +sessionStorage.getItem("auto") || 0; } catch (e) { last = Date.now(); }
+  const bounced = /[?&]e=/.test(location.search) && Date.now() - last < 20000;
+  if (bounced) return msg("เปิดอัตโนมัติไม่ได้ ใส่รหัสผ่านแล้วกดอีกครั้ง ถ้ายังไม่ได้ " + OTHER);
+  try {
+    const raw = await Box.raw(); if (!raw) return;
+    busy(1); if (!await Box.list(await Box.load(raw)).catch(() => 0)) return busy(0);
+    try { sessionStorage.setItem("auto", Date.now()); } catch (e) {}
+    await enter(raw); busy(0);
+  } catch (e) { busy(0); }
 })();
 </script></body></html>
