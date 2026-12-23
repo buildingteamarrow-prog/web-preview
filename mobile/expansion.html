@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- made by tools/build_mobile.py from desktop/expansion.html: edit that file, then run the tool -->
+<html lang="en" data-v="mobile"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-th="คำนวณ Expansion — ARROW PP-R">Expansion calculator — ARROW PP-R</title>
+<link rel="icon" href="../desktop/assets/img/favicon.png"><link rel="stylesheet" href="../desktop/assets/site.css"><link rel="stylesheet" href="../desktop/assets/m.css"><script src="../desktop/assets/gate.js"></script></head>
+<body data-page="exp" class="bg2">
+<main class="wrap">
+  <div class="toolhead"><h1 data-th="คำนวณ Expansion">Expansion calculator</h1>
+    <p data-th="หาระยะยืดหรือหดของท่อ และขนาดจุดชดเชยที่ต้องใช้">See how far the pipe moves, and how big the compensation needs to be.</p></div>
+  <div class="tool">
+    <form class="panel sticky" onsubmit="return false">
+      <div class="field"><span class="flabel" data-th="ชนิดท่อ">Pipe</span><div class="seg" id="grade"><button type="button" data-v="0.15" data-th="มาตรฐาน α 0.15">Standard, α 0.15</button><button type="button" data-v="0.05">Fiber, α 0.05</button></div></div>
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="sizes"></div></div>
+      <div class="field"><label for="L" data-th="ความยาวท่อช่วงตรง">Straight run length</label><div class="inp"><input id="L" type="number" min="0" step="any"><span class="u">m</span></div></div>
+      <div class="row2">
+        <div class="field"><label for="ti" data-th="อุณหภูมิตอนติดตั้ง">Installed at</label><div class="inp"><input id="ti" type="number" step="any"><span class="u">°C</span></div></div>
+        <div class="field"><label for="tw" data-th="อุณหภูมิน้ำใช้งาน">Water runs at</label><div class="inp"><input id="tw" type="number" step="any"><span class="u">°C</span></div></div></div>
+      <div class="field"><label for="th" data-th="ต้องชดเชยเมื่อเกิน">Compensate above</label><div class="inp"><input id="th" type="number" min="0" step="any"><span class="u">mm</span></div></div>
+      <div class="field"><label for="name" data-th="ชื่อช่วงท่อ">Section name</label><div class="inp"><input class="txt" id="name" placeholder="e.g. CHS riser, floor 3" data-th-ph="เช่น CHS riser ชั้น 3"></div></div>
+      <button type="button" class="btn primary" id="save" data-th="บันทึกช่วงนี้">Save this section</button>
+    </form>
+    <div class="stack">
+      <div class="panel"><div class="res"><div id="big"></div><div id="status"></div></div></div>
+      <div class="panel"><h2 data-th="1. ใช้มุมท่อที่มีอยู่">1. Use an existing bend</h2><div class="res"><svg id="f1" viewBox="0 0 372 190"></svg><div class="kv" id="k1"></div></div></div>
+      <div class="panel"><h2 data-th="2. ทำ expansion loop">2. Build an expansion loop</h2><div class="res"><svg id="f2" viewBox="0 0 340 190"></svg><div class="kv" id="k2"></div></div></div>
+      <div class="panel"><h2 data-th="3. ทำ loop แบบ pre-stress">3. Build a pre-stressed loop</h2><div class="res"><svg id="f3" viewBox="0 0 340 190"></svg><div class="kv" id="k3"></div></div></div>
+      <div class="panel" id="listP" hidden><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 data-th="ช่วงท่อที่บันทึกไว้">Saved sections</h2><button class="btn sm ghost noprint" onclick="print()" data-th="พิมพ์">Print</button></div><table class="t" id="list"></table></div>
+      <p class="note" data-th="ΔL = α·L·ΔT และ L_BS = 15·√(d·ΔL) ใช้สำหรับประมาณการ ผู้ออกแบบต้องตรวจสอบก่อนใช้งานจริง">ΔL = α·L·ΔT and L_BS = 15·√(d·ΔL). For estimating; the designer must check before use.</p>
+    </div>
+  </div>
+</main>
+<script src="../desktop/assets/calc.js"></script><script src="../desktop/assets/m.js"></script><script src="../desktop/assets/site.js"></script><script src="../desktop/assets/social.js"></script><script src="../desktop/assets/expansion.js"></script>
+</body></html>

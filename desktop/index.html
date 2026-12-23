@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-th="ARROW PP-R">ARROW PP-R</title>
+<link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/site.css"><script src="assets/gate.js"></script></head>
+<body data-page="home">
+<main>
+<section class="hero" id="range"><div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="ARROW PP-R">
+    <div class="slide on"><div class="ph" id="ph"></div><div class="wrap"><h1 data-th="ท่อน้ำ PP-R เชื่อมเป็นเนื้อเดียว">PP-R pipe, fused into one.</h1>
+      <p data-th="ท่อและข้อต่อสำหรับน้ำประปา น้ำร้อน น้ำเย็น และระบบปรับอากาศ">Pipe and fittings for cold, hot and chilled water.</p>
+      <a class="btn primary lg" href="order.html" data-th="สั่งซื้อ">Order</a></div></div>
+    <div class="slide"><div class="ph clamp"></div><div class="wrap"><h2 data-th="ข้อต่อ วาล์ว<br>และเครื่องมือครบชุด">The fittings, valves<br>and tools to match.</h2>
+      <p data-th="398 รายการ พร้อมราคาและรหัสสินค้า">398 items, with prices and part numbers.</p>
+      <a class="btn primary lg" href="order.html" data-th="ดูสินค้า">See products</a></div></div>
+    <div class="slide dark"><div class="ph" style="background-image:url(assets/img/photo/plant.jpg);background-position:50% 45%"></div><div class="wrap"><h2 data-th="เลือกขนาดท่อ<br>จากอัตราการไหล">Pick the size<br>from the flow.</h2>
+      <p data-th="ดูความเร็วน้ำและแรงดันสูญเสียของทุกขนาด">See velocity and pressure loss for every size.</p>
+      <a class="btn primary lg" href="flow.html" data-th="คำนวณ Flow">Calculate flow</a></div></div>
+    <div class="slide dark"><div class="ph" style="background-image:url(assets/img/photo/bhumibol.jpg);background-position:50% 60%"></div><div class="wrap"><h2 data-th="อาคารคุ้มเกล้า<br>โรงพยาบาลภูมิพลอดุลยเดช">Khum Klao Building,<br>Bhumibol Adulyadej Hospital</h2>
+      <p data-th="หนึ่งในอาคารที่ใช้ท่อ ARROW PP-R">One of the buildings that run on ARROW PP-R.</p>
+      <a class="btn primary lg" href="projects.html" data-th="ดูผลงาน">See projects</a></div></div>
+    <div class="sctl"><button id="sprev" aria-label="Previous">‹</button><div id="sdots"></div><button id="snext" aria-label="Next">›</button><button id="splay" aria-label="Pause"></button></div>
+  </div>
+  <div class="wrap" style="width:100%"><div class="pick" id="pick" role="group" aria-label="Pipe range">
+      <button data-ox="14%" data-oy="62%" style="--c:#1a9b47"><b>SDR 11 · PN 10</b><span data-th="น้ำประปา 10 บาร์ 3–60 °C ø20–200 มม.">Cold water. 10 bar, 3–60 °C, ø20–200 mm</span></button>
+      <button data-ox="27%" data-oy="72%" style="--c:var(--blue)"><b>SDR 6 · PN 20</b><span data-th="น้ำร้อนและน้ำเย็น 20 บาร์ 3–95 °C ø20–160 มม.">Hot and cold. 20 bar, 3–95 °C, ø20–160 mm</span></button>
+      <button data-ox="40%" data-oy="88%" style="--c:var(--red)"><b>Fiber Composite</b><span data-th="ยืดตัวเหลือ 1 ใน 3 20 บาร์ 3–95 °C ø20–160 มม.">Low expansion. 20 bar, 3–95 °C, ø20–160 mm</span></button>
+    </div></div></section>
+
+<section class="sec bg2"><div class="wrap">
+  <div class="shead"><div><h2 class="h-l" data-th="เลือกขนาดท่อก่อนสั่ง">Size it before you order</h2><p data-th="ลองเลื่อนอัตราการไหล แล้วดูความเร็วน้ำในท่อ SDR 6">Move the flow and watch the velocity in SDR 6 pipe.</p></div></div>
+  <div class="live">
+    <div style="display:grid;gap:34px;align-content:center">
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="lz"></div></div>
+      <div class="field"><label for="lq" style="display:flex;justify-content:space-between"><span data-th="อัตราการไหล">Flow</span><span class="num" id="lqv" style="font-size:19px;color:var(--ink)"></span></label><input type="range" id="lq" min="0" max="100" step="1"></div>
+      <a class="link" id="lgo" href="flow.html" data-th="เปิดหน้าคำนวณ Flow">Open the Flow calculator</a>
+    </div>
+    <div class="out"><div id="lout"></div><p id="lmsg" style="margin:0;font-size:17px;color:#d6d6db"></p></div>
+  </div>
+  <div class="more">
+    <a href="expansion.html"><b>Expansion</b><span data-th="ระยะยืดหดของท่อ และขนาด expansion loop">How far the pipe moves, and the loop it needs</span></a>
+    <a href="data.html#chem"><b data-th="ทนสารเคมี">Chemical resistance</b><span data-th="ค้นหาได้ 348 รายการ ที่ 20, 60 และ 100 °C">348 entries at 20, 60 and 100 °C</span></a>
+    <a href="data.html#life"><b data-th="อายุการใช้งาน">Service life</b><span data-th="คำนวณจากอุณหภูมิน้ำและแรงดันใช้งาน">Worked out from water temperature and pressure</span></a>
+    <a href="data.html#support"><b data-th="ระยะซัพพอร์ต">Support spacing</b><span data-th="ระยะห่างและจำนวนซัพพอร์ตของแต่ละขนาด">Spacing and number of supports for each size</span></a>
+    <a href="weld.html"><b data-th="วิธีเชื่อมท่อ">How to weld</b><span data-th="เวลาให้ความร้อนและเวลารอเย็นของแต่ละขนาด">Heating and cooling time for each size</span></a>
+    <a href="data.html#ins"><b data-th="ฉนวน">Insulation</b><span data-th="ความหนาสำหรับน้ำเย็น น้ำร้อน และน้ำทิ้งแอร์">Thickness for chilled, hot and drain lines</span></a>
+  </div></div></section>
+
+<section class="full" style="background-image:url(assets/img/photo/weld.jpg);background-position:50% 30%"><div class="wrap">
+  <h2 class="h-l" style="max-width:11em" data-th="ให้ความร้อน ดันเข้าหากัน จบ">Heat both ends. Push. Done.</h2>
+  <p data-th="ท่อกับข้อต่อหลอมเป็นเนื้อเดียวกันโดยไม่ใช้กาว ท่อขนาดใหญ่ใช้ตัวจับท่อ ARROW 160 ช่วยประคองให้ตรง">Pipe and fitting melt together, with no glue. On large sizes the ARROW 160 clamp holds everything straight.</p></div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="shead"><h2 class="h-l" data-th="ข้อต่อ วาล์ว และเครื่องมือ">Fittings, valves and tools</h2><a class="link" href="order.html" data-th="ดูทั้งหมดและสั่งซื้อ">See everything and order</a></div>
+  <div class="shelf">
+    <a class="w7" href="order.html"><b data-th="บอลวาล์ว">Ball valves</b><img src="assets/img/product/ball-valve.webp" alt="" loading="lazy"></a>
+    <a class="w5" href="order.html"><b data-th="ยูเนียน">Unions</b><img src="assets/img/product/union.webp" alt="" loading="lazy"></a>
+    <a href="order.html"><b data-th="ข้อต่อเกลียวทองเหลือง">Brass threaded couplings</b><img src="assets/img/product/male-coupling.webp" alt="" loading="lazy"></a>
+    <a href="order.html"><b data-th="ข้องอเกลียวติดผนัง">Wall-plate elbows</b><img src="assets/img/product/wall-elbow.webp" alt="" loading="lazy"></a>
+    <a href="order.html"><b data-th="เครื่องเชื่อม">Welding machines</b><img src="assets/img/product/welder.webp" alt="" loading="lazy"></a>
+  </div></div></section>
+
+<section class="full" style="background-image:url(assets/img/photo/ward.jpg);background-position:50% 22%"><div class="wrap">
+  <h2 class="h-l" style="max-width:12em" data-th="เปลี่ยนท่อ ขณะที่โรง&NoBreak;พยาบาลยังเปิดอยู่">New pipe, in a hospital that stayed open</h2>
+  <p data-th="งานเปลี่ยนท่อน้ำเย็น อาคารมหาภูมิพลราชานุสรณ์ 88 พรรษา โรงพยาบาลตำรวจ กรกฎาคม 2569">Chilled-water replacement at the Maha Bhumibol Rajanusorn Building, Police General Hospital, July 2026.</p></div></section>
+
+<section class="sec" style="padding-top:84px"><div class="wrap"><div class="shead"><h2 class="h-m" data-th="อาคารที่ใช้ ARROW PP-R">Buildings that run on ARROW PP-R</h2><a class="link" href="projects.html" data-th="ดูผลงานทั้งหมด">All projects</a></div></div>
+  <div class="rail" id="rail"></div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap"><h2 class="h-m" style="margin-bottom:36px" data-th="เอกสาร">Documents</h2><div class="docs" id="docs"></div>
+  <div class="certs"><p data-th="ผลิตตามมาตรฐาน DIN 8077, DIN 8078 และ ISO 15874">Made to DIN 8077, DIN 8078 and ISO 15874.</p><img src="assets/img/dvgw.png" alt="DVGW"><img src="assets/img/wras.png" alt="WRAS"><img src="assets/img/tuv.jpg" alt="TÜV SÜD"></div></div></section>
+</main>
+<script src="assets/calc.js"></script><script src="assets/projects.js"></script><script src="assets/site.js"></script><script src="assets/social.js"></script><script src="assets/pages.js"></script>
+</body></html>

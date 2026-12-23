@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-th="ข้อมูลเทคนิค — ARROW PP-R">Technical data — ARROW PP-R</title>
+<link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/site.css"><script src="assets/gate.js"></script></head>
+<body data-page="data" class="bg2">
+<main class="wrap">
+  <div class="toolhead"><h1 data-th="ข้อมูลเทคนิค">Technical data</h1>
+    <p data-th="ทนสารเคมี อายุการใช้งาน ระยะซัพพอร์ต ฉนวน และการทาสีกัน UV">Chemical resistance, service life, support spacing, insulation and UV paint.</p>
+    <div class="bigtab" id="tab">
+      <button data-v="chem"><b data-th="ทนสารเคมี">Chemical resistance</b><span data-th="ค้นหาได้ 348 รายการ">Search 348 entries</span></button>
+      <button data-v="life"><b data-th="อายุการใช้งาน">Service life</b><span data-th="จากอุณหภูมิและแรง⁠ดัน">From temperature and pressure</span></button>
+      <button data-v="support"><b data-th="ระยะซัพพอร์ต">Support spacing</b><span data-th="ระยะห่างและจำนวนซัพพอร์ต">Spacing and number of supports</span></button>
+      <button data-v="ins"><b data-th="ฉนวน">Insulation</b><span data-th="ความหนาสำหรับน้ำเย็น น้ำร้อน น้ำทิ้งแอร์">Chilled, hot and drain lines</span></button>
+      <button data-v="paint"><b data-th="ทาสีกัน UV">UV paint</b><span data-th="ปริมาณสีและขั้นตอน สำหรับท่อโดนแดด">For pipe in sunlight</span></button></div></div>
+
+  <div id="p-chem" class="stack" style="padding:24px 0 96px">
+    <div class="panel">
+      <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a chemical, for example chlorine or acetone" data-th-ph="ค้นหาสาร เช่น คลอรีน โซดาไฟ Acetone"></label>
+      <p class="sub" id="count" style="margin:16px 0"></p>
+      <table class="t" id="chem"></table>
+    </div>
+    <div class="panel"><h2 data-th="อ่านตารางนี้อย่างไร">How to read this table</h2>
+      <ul class="li" style="margin-top:12px">
+        <li data-th="ผลทดสอบแช่ท่อที่ไม่รับแรงดัน ตาม DIN EN ISO 175 ถ้ามีแรงดันด้วยต้องลดระดับลง">Results are for pipe soaked without pressure, to DIN EN ISO 175. Under pressure, treat the rating as lower.</li>
+        <li data-th="บางส่วน หมายถึงควรทดสอบกับงานจริงก่อน สารผสมหรือสารที่ไม่มีในตารางให้สอบถาม ARROW">Partly means test it in your own conditions first. For mixtures or anything not listed, ask ARROW.</li>
+        <li data-th="† ค่าในต้นฉบับขัดแย้งกัน ต้องตรวจสอบกับผู้ผลิตก่อนใช้ออกแบบ">† The source values conflict. Check with the manufacturer before designing.</li>
+        <li data-th="งานที่ต้องอ้างอิงมาตรฐานสากล ให้ตรวจกับ ISO/TR 10358">For work that must cite an international standard, check ISO/TR 10358.</li></ul></div>
+  </div>
+
+  <div id="p-life" class="tool" hidden>
+    <div class="panel sticky">
+      <div class="field"><span class="flabel" data-th="ชนิดท่อ">Pipe</span><div class="seg" id="lpipe"><button data-v="11">SDR 11</button><button data-v="6">SDR 6</button><button data-v="f">Fiber</button></div></div>
+      <div class="row2"><div class="field"><label for="lt" data-th="อุณหภูมิน้ำ">Water temperature</label><div class="inp"><input id="lt" type="number" step="any" inputmode="decimal"><span class="u">°C</span></div></div>
+        <div class="field"><label for="lp" data-th="แรงดันใช้งาน">Working pressure</label><div class="inp"><input id="lp" type="number" step="any" inputmode="decimal"><span class="u">bar</span></div></div></div>
+      <div class="field"><span class="flabel" data-th="ค่าเผื่อความปลอดภัย">Safety factor</span><div class="seg" id="lsf"><button data-v="1.5">1.5</button><button data-v="1.25">1.25</button></div></div>
+    </div>
+    <div class="stack"><div class="panel" id="lhero"></div>
+      <div class="panel"><h2 data-th="แรงดันใช้งานสูงสุด (bar)">Highest working pressure (bar)</h2><p class="sub" id="lcap"></p><table class="t mx" id="lifeT" style="margin-top:16px"></table><p class="note" id="lnote"></p></div>
+      <div class="panel"><h2 data-th="คำนวณอย่างไร">How it is calculated</h2><ul class="li" style="margin-top:12px">
+        <li data-th="ใช้ตารางความดันในแคตตาล็อกหน้า 10 ซึ่งอ้างอิง DIN 8077 ค่าระหว่างช่องคิดจากช่องข้างเคียง">Uses the pressure table on page 10 of the catalogue, based on DIN 8077. Values between cells are worked out from the cells around them.</li>
+        <li data-th="คิดว่าอุณหภูมิและแรงดันคงที่ตลอดเวลา ถ้าใช้หลายอุณหภูมิ ให้ใส่ค่าสูงสุด">Assumes constant temperature and pressure. If they vary, enter the highest.</li>
+        <li data-th="Fiber Composite ใช้ค่าชุดเดียวกับ SDR 6 / PN 20">Fiber Composite uses the same values as SDR 6 / PN 20.</li></ul>
+        <div class="alert warn" style="margin-top:18px"><div data-th="<b>เป็นอายุสำหรับออกแบบ ไม่ใช่ระยะรับประกัน</b>แสงแดด สารเคมี และการติดตั้งมีผลต่ออายุจริง"><b>This is a design life, not a warranty</b>Sunlight, chemicals and installation affect the real life.</div></div></div></div>
+  </div>
+
+  <div id="p-support" class="tool" hidden>
+    <div class="panel sticky">
+      <div class="field"><span class="flabel" data-th="ชนิดท่อ">Pipe</span><div class="seg" id="spipe"><button data-v="11">SDR 11</button><button data-v="6">SDR 6</button><button data-v="f">Fiber</button></div></div>
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="ssz"></div></div>
+      <div class="row2"><div class="field"><label for="sti" data-th="อุณหภูมิตอนติดตั้ง">Installed at</label><div class="inp"><input id="sti" type="number" step="any" inputmode="decimal"><span class="u">°C</span></div></div>
+        <div class="field"><label for="stw" data-th="อุณหภูมิน้ำ">Water temperature</label><div class="inp"><input id="stw" type="number" step="any" inputmode="decimal"><span class="u">°C</span></div></div></div>
+      <div class="field"><label for="sl" data-th="ความยาวท่อ">Pipe length</label><div class="inp"><input id="sl" type="number" step="any" inputmode="decimal"><span class="u">m</span></div></div>
+    </div>
+    <div class="stack"><div class="panel" id="shero"></div>
+      <div class="panel"><h2 data-th="ระยะห่างซัพพอร์ต (ซม.)">Support spacing (cm)</h2><p class="sub" id="scap"></p><table class="t mx" id="supT" style="margin-top:16px"></table><p class="note" id="snote"></p></div>
+      <div class="panel"><h2 data-th="คำนวณอย่างไร">How it is calculated</h2><ul class="li" style="margin-top:12px">
+        <li data-th="Δt = อุณหภูมิน้ำ − อุณหภูมิตอนติดตั้ง แล้วดูระยะจากตารางในแคตตาล็อกหน้า 8">Δt = water temperature − temperature when installed. The spacing comes from page 8 of the catalogue.</li>
+        <li data-th="ถ้า Δt อยู่ระหว่างสองช่อง ใช้ช่องที่สูงกว่า ซัพพอร์ตจะถี่กว่าและปลอดภัยกว่า">If Δt falls between two columns, the higher one is used. That puts the supports closer together.</li>
+        <li data-th="น้ำที่เย็นกว่าตอนติดตั้ง ใช้ช่อง Δt 0">If the water is colder than the pipe was when installed, the Δt 0 column is used.</li>
+        <li data-th="จำนวนซัพพอร์ตนับเฉพาะท่อแนวตรง มีซัพพอร์ตที่ปลายทั้งสองข้าง ยังไม่รวมจุดวาล์วและข้อต่อ">The count is for one straight run with a support at each end. Valves and fittings are not included.</li></ul></div></div>
+  </div>
+
+  <div id="p-ins" class="tool" hidden>
+    <div class="panel sticky">
+      <div class="field"><span class="flabel" data-th="เลือกงาน">Service</span><div class="seg" id="svc"><button data-v="cold" data-th="น้ำเย็น">Chilled water</button><button data-v="hot" data-th="น้ำร้อน">Hot water</button><button data-v="cond" data-th="น้ำทิ้งแอร์">Condensate</button></div></div>
+      <div class="field" id="hotR"><span class="flabel" data-th="อุณหภูมิน้ำ">Water temperature</span><div class="seg" id="hot"><button data-v="0">41–60 °C</button><button data-v="1">61–80 °C</button></div></div>
+      <div class="field" id="outR"><span class="flabel" data-th="ตำแหน่งท่อ">Location</span><div class="seg" id="out"><button data-v="0" data-th="ในอาคาร">Indoors</button><button data-v="1" data-th="นอกอาคาร">Outdoors</button></div></div>
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="isz"></div></div>
+    </div>
+    <div class="stack"><div class="panel" id="ihero"></div><div class="panel"><h2 data-th="ความหนาทุกขนาด">Every size</h2><div id="itab" style="margin-top:16px"></div></div>
+      <div class="panel"><h2 data-th="เงื่อนไข">Conditions</h2><ul class="li" style="margin-top:12px">
+        <li data-th="ฉนวนยางเซลล์ปิด EPDM หรือ NBR ค่า k ไม่เกิน 0.035 W/m·K">Closed-cell EPDM or NBR rubber, k no higher than 0.035 W/m·K.</li>
+        <li data-th="ผิวนอกต้องเป็นผิวด้าน ห้ามใช้ปลอกโลหะมันในที่อับลม">Use a matt outer surface. No shiny metal jacket where air does not move.</li>
+        <li data-th="หน้างานชื้นเกิน 85 %RH ต้องคำนวณใหม่">If the site is above 85 %RH, recalculate.</li>
+        <li data-th="ที่ expansion loop ท่อต้องขยับได้ อย่ารัดฉนวนติดโครงสร้าง">Let the pipe move at expansion loops. Do not clamp the insulation to the structure.</li></ul>
+        <div class="alert warn" style="margin-top:18px"><div data-th="<b>ค่าสำหรับประมาณการ</b>ให้ผู้ผลิตฉนวนยืนยันก่อนออกแบบหรือสั่งซื้อจริง"><b>For estimating</b>Have the insulation maker confirm before you design or buy.</div></div></div></div>
+  </div>
+
+  <div id="p-paint" class="tool" hidden>
+    <div class="panel sticky">
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="psz"></div></div>
+      <div class="row2"><div class="field"><label for="pl" data-th="ความยาวท่อ">Pipe length</label><div class="inp"><input id="pl" type="number" min="0" step="any"><span class="u">m</span></div></div>
+        <div class="field"><label for="pi" data-th="ฉนวนหนา">Insulation</label><div class="inp"><input id="pi" type="number" min="0" step="any"><span class="u">mm</span></div></div></div>
+    </div>
+    <div class="stack">
+      <div class="alert bad"><div data-th="<b>ท่อที่โดนแดดต้องป้องกัน UV</b>เช่น นอกอาคาร บนดาดฟ้า ใต้สกายไลต์ รวมถึงฉนวนยางดำกลางแจ้ง ท่อในฝ้า ในชาฟท์ หรือฝังผนัง ไม่ต้องทา"><b>Pipe in sunlight needs UV protection</b>That includes roofs, outside walls, skylights and black rubber insulation outdoors. Pipe in ceilings, shafts or walls does not need paint.</div></div>
+      <div class="panel"><h2 data-th="ปริมาณสีที่ต้องใช้">Paint you need</h2><div class="kv" id="pout" style="margin-top:8px"></div></div>
+      <div class="two" id="psys"></div>
+      <div class="panel"><h2 data-th="ขั้นตอน">Steps</h2><ol class="li" style="margin-top:12px">
+        <li data-th="ทดสอบแรงดันให้ผ่านก่อน">Pass the pressure test first.</li>
+        <li data-th="ขัดผิวเบา ๆ ด้วยกระดาษทราย P180–P240 ให้ด้านทั้งเส้น">Sand lightly with P180–P240 until the whole surface is matt.</li>
+        <li data-th="เช็ดฝุ่นและไขมันออก ปล่อยให้แห้ง">Wipe off dust and grease, then let it dry.</li>
+        <li data-th="ทารองพื้น 1 เที่ยว รอ 7 ชม. ไม่เกิน 7 วัน แล้วทาทับหน้า 2 เที่ยว ห่างกัน 3–7 ชม.">Apply one primer coat. Wait 7 hours, 7 days at most, then two top coats 3–7 hours apart.</li>
+        <li data-th="ความชื้นไม่เกิน 85 % ผิวท่อ 5–50 °C และสูงกว่าจุดน้ำค้างอย่างน้อย 3 °C">Humidity up to 85 %, pipe surface 5–50 °C and at least 3 °C above the dew point.</li></ol></div>
+    </div>
+  </div>
+</main>
+<script src="assets/techdata.js"></script><script src="assets/pipedata.js"></script><script src="assets/calc.js"></script><script src="assets/site.js"></script><script src="assets/social.js"></script><script src="assets/data.js"></script>
+</body></html>

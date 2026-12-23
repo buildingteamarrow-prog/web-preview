@@ -1,0 +1,22 @@
+/* website only: the order module in PP-R green (the app keeps its red). Added by tools/sync_from_app.py */
+:root,:root[data-theme],html,body{--m-red:#1a9b47;--m-red-600:#0d7a35;--m-red-50:#e7f6ec;--s-red:#1a9b47;--s-red2:#1a9b47}
+.s-hero{background:linear-gradient(135deg,#1a9b47,#0d7a35)!important;box-shadow:none!important}
+/* prices exclude VAT (confirmed by ARROW 23/12/2026): said next to every total and on the product page */
+html{--vat:"ยังไม่รวม VAT 7%"}html[lang=en]{--vat:"excl. 7% VAT"}
+.s-kv.tot>span::after,.s-tot small::after,.w-vat::after{content:" (" var(--vat) ")";font-weight:400;font-size:12px;color:var(--m-muted)}
+.s-sub::after,.s-sh-st::after{content:" · " var(--vat)}
+.s-pricebox .s-sh-st::after{content:none}/* already said one line above */
+.s-hero-chips::after{content:var(--vat);height:24px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600;line-height:24px}
+/* order form: two ways to send. The form scrolls, the buttons stay in view */
+#order-modal .modal{display:flex;flex-direction:column;overflow:hidden!important}#order-modal .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto}#order-modal .modal-footer{flex:none}
+#order-modal .btn-epicor-list{display:none}/* it is already on the cart page */
+html[lang=en] body.shop-on #order-modal .modal-header h3::after{content:"Your order"}
+#order-modal .modal-footer{flex-direction:column;gap:12px;align-items:stretch}
+.w-send{display:grid;gap:10px}.w-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w-send button{font:inherit;cursor:pointer;border:0}
+.w-line,.w-mail{padding:15px 12px;border-radius:12px;font-size:16px!important;font-weight:700!important;color:#fff}
+.w-line{background:#0d7a35}.w-mail{background:#0a66c2}.w-line:hover,.w-mail:hover{filter:brightness(1.1)}
+.w-copy{background:none;color:#344054;text-decoration:underline;text-underline-offset:3px;font-size:14px!important;padding:4px}
+.w-ok,.w-err{margin:0;padding:12px 14px;border-radius:10px;font-size:14.5px;line-height:1.55;background:#e7f6ec;color:#0b5c2a}.w-err{background:#fdeeec;color:#b5170f}
+.w-bad{border-color:#e1251b!important;box-shadow:0 0 0 3px rgba(225,37,27,.15)!important}
+@media(max-width:520px){.w-row{grid-template-columns:1fr}}

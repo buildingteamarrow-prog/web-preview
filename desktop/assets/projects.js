@@ -1,0 +1,54 @@
+/* ARROW PP-R project references — from "AW_ARR_Project Ref_PPR 2026" (updated Dec 2569).
+   Photos extracted from that PDF → assets/img/projects/. Thai names re-typed (the PDF text layer is garbled). */
+window.PROJECT_CATS = [
+  { k: "health", en: "Healthcare", th: "โรงพยาบาล & ศูนย์การแพทย์" },
+  { k: "hotel", en: "Hospitality", th: "โรงแรม & รีสอร์ท" },
+  { k: "res", en: "Residential", th: "คอนโด หมู่บ้าน & ที่พักอาศัย" },
+  { k: "com", en: "Commercial", th: "อาคารสำนักงาน & พาณิชย์" },
+  { k: "ind", en: "Industrial", th: "โรงงาน & คลังสินค้า" },
+  { k: "inst", en: "Institutional", th: "ราชการ & สถานศึกษา" }
+];
+/* sys: w = water supply (ระบบท่อประปา), c = chilled water (ท่อน้ำเย็น) · site = installation photos */
+window.PROJECTS = [
+  { c: "health", img: "p03_18", site: ["p03_15", "p03_17", "p03_16"], sys: "c", en: "Maha Bhumibol Rajanusorn Building, Police General Hospital", th: "อาคารมหาภูมิพลราชานุสรณ์ 88 พรรษา โรงพยาบาลตำรวจ", loc: ["Pathum Wan, Bangkok", "ปทุมวัน กรุงเทพฯ"], note: ["Chilled-water pipe replacement in a working hospital, Jul 2026", "เปลี่ยนท่อน้ำเย็นในอาคารที่เปิดใช้งาน ก.ค. 2569"] },
+  { c: "health", img: "p04_23", sys: "w", en: "Bangkok Hospital Hua Hin (Renovation & Extension)", th: "ปรับปรุงและส่วนต่อขยาย โรงพยาบาลกรุงเทพหัวหิน", loc: ["Hua Hin, Prachuap Khiri Khan", "หัวหิน ประจวบคีรีขันธ์"], note: ["Phase 2 new build · 15-year warranty", "ก่อสร้างใหม่เฟส 2 · รับประกัน 15 ปี"] },
+  { c: "health", img: "p06_37", site: ["p06_39", "p06_40"], sys: "c", en: "Bangkok Hospital Sanamchan (Renovation)", th: "ปรับปรุง โรงพยาบาลกรุงเทพ สนามจันทร์", loc: ["Nakhon Pathom", "นครปฐม"], note: ["Chilled-water piping, May 2025", "ท่อน้ำเย็นในอาคาร พ.ค. 2568"] },
+  { c: "health", img: "p05_30", sys: "w", en: "CGH Phaholyothin Hospital (Renovation)", th: "ปรับปรุง โรงพยาบาลซีจีเอช พหลโยธิน", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "health", img: "p05_31", sys: "w", en: "Khum Klao Building, Bhumibol Adulyadej Hospital", th: "ปรับปรุงอาคารคุ้มเกล้า โรงพยาบาลภูมิพลอดุลยเดช", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "health", img: "p07_44", sys: "w", en: "Bumrungrad International Hospital (Renovation)", th: "ปรับปรุง โรงพยาบาลบำรุงราษฎร์", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "health", img: "p07_45", sys: "w", en: "Praram 9 Hospital (Renovation)", th: "ปรับปรุง โรงพยาบาลพระรามเก้า", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "health", img: "p08_54", sys: "w", en: "Vibharam Amata Nakorn Hospital", th: "โรงพยาบาลวิภาราม อมตะนคร", loc: ["Chon Buri", "ชลบุรี"] },
+  { c: "health", img: "p08_55", sys: "w", en: "Synphaet Hospital Theparak", th: "โรงพยาบาลสินแพทย์ เทพารักษ์", loc: ["Samut Prakan", "สมุทรปราการ"] },
+  { c: "health", img: "p08_58", sys: "w", en: "Special Medical Ward, Phramongkutklao Hospital", th: "ปรับปรุงหอผู้ป่วยอายุรกรรมพิเศษ โรงพยาบาลพระมงกุฎเกล้า", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p10_67", site: ["p10_68", "p10_69"], sys: "c", en: "Centara Grand Beach Resort & Villas Hua Hin", th: "ปรับปรุง เซ็นทารา แกรนด์ บีช รีสอร์ท แอนด์ วิลลา หัวหิน", loc: ["Prachuap Khiri Khan", "ประจวบคีรีขันธ์"], note: ["Chilled-water mains and AHU connections, Sep 2025", "ท่อน้ำเย็นเมนและท่อเข้าเครื่องส่งลมเย็น ก.ย. 2568"] },
+  { c: "hotel", img: "p14_107", site: ["p14_108", "p14_109", "p14_110"], sys: "c", en: "The Berkeley Hotel Pratunam (Renovation)", th: "ปรับปรุง เดอะ เบอร์เคลีย์ โฮเต็ล ประตูน้ำ", loc: ["Bangkok", "กรุงเทพฯ"], note: ["Chilled-water main and riser, Oct–Nov 2024", "ท่อน้ำเย็นเมนและท่อยืน ต.ค.–พ.ย. 2567"] },
+  { c: "hotel", img: "p11_81", sys: "w", en: "Pullman Khon Kaen Raja Orchid (Renovation)", th: "ปรับปรุง โรงแรมพูลแมน ขอนแก่น ราชา ออร์คิด", loc: ["Khon Kaen", "ขอนแก่น"], note: ["Now The Heritage Grand Khon Kaen Hotel & Convention", "ชื่อปัจจุบัน เดอะ เฮอริเทจ แกรนด์ ขอนแก่น โฮเทล แอนด์ คอนเวนชั่น"] },
+  { c: "hotel", img: "p11_78", sys: "w", en: "The Quarter Ekkamai by UHG", th: "โรงแรม เดอะ ควอเตอร์ เอกมัย", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p16_126", site: ["p16_127", "p16_128"], sys: "c", en: "Boutique Bangkok Sukhumvit 5", th: "บูทีค แบงค็อก สุขุมวิท 5", loc: ["Bangkok", "กรุงเทพฯ"], note: ["Chilled water and riser", "ท่อน้ำเย็นและท่อยืน"] },
+  { c: "hotel", img: "p15_119", sys: "w", en: "Royal Orchid Sheraton Hotel & Towers (Renovation)", th: "ปรับปรุง โรงแรมรอยัล ออร์คิด เชอราตัน", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p15_120", sys: "w", en: "The Heritage Chiang Rai Hotel & Convention", th: "ปรับปรุง โรงแรมเชียงราย เฮอริเทจ", loc: ["Chiang Rai", "เชียงราย"] },
+  { c: "hotel", img: "p15_118", sys: "w", en: "Mali Holiday Khao Lak", th: "มาลี ฮอลิเดย์ เขาหลัก", loc: ["Phang Nga", "พังงา"] },
+  { c: "hotel", img: "p13_98", sys: "w", en: "Lannatique Destination", th: "ลานนาทีค เดสทิเนชั่น", loc: ["Chiang Mai", "เชียงใหม่"] },
+  { c: "hotel", img: "p13_99", sys: "w", en: "The Quarter Phayathai by UHG", th: "โรงแรม เดอะ ควอเตอร์ พญาไท", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p17_132", sys: "w", en: "Grand Mercure Bangkok Fortune (Renovation)", th: "ปรับปรุง โรงแรมแกรนด์ เมอร์เคียว ฟอร์จูน", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p17_289", sys: "w", en: "The Quarter Ladprao by UHG (Renovation)", th: "ปรับปรุง โรงแรม เดอะ ควอเตอร์ ลาดพร้าว", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p17_290", sys: "w", en: "AVANI Ratchada Bangkok Hotel (Renovation)", th: "ปรับปรุง โรงแรมอวานี รัชดา กรุงเทพ", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p18_140", sys: "w", en: "Bliston Suwan Park View Hotel & Serviced Residence", th: "โรงแรมบลิสตัน สุวรรณ พาร์ควิว", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "hotel", img: "p19_145", sys: "w", en: "Silavadee Pool Spa Resort, Koh Samui", th: "ศิลาวดี พูล สปา รีสอร์ท เกาะสมุย", loc: ["Surat Thani", "สุราษฎร์ธานี"] },
+  { c: "hotel", img: "p19_144", sys: "w", en: "Fortune Riverview Hotel Nakhon Phanom", th: "โรงแรมฟอร์จูน ริเวอร์วิว นครพนม", loc: ["Nakhon Phanom", "นครพนม"] },
+  { c: "res", img: "p21_158", sys: "w", en: "Residential Buildings (4 Blocks), U-Tapao International Airport", th: "อาคารพักอาศัย 4 อาคาร สนามบินนานาชาติอู่ตะเภา", loc: ["Rayong", "ระยอง"] },
+  { c: "res", img: "p21_159", sys: "w", en: "Arcadia Millennium Tower", th: "อาร์คาเดีย มิลเลนเนียม ทาวเวอร์", loc: ["Pattaya, Chon Buri", "พัทยา ชลบุรี"] },
+  { c: "res", img: "p21_160", sys: "w", en: "Paradise Ocean View Pattaya", th: "พาราไดซ์ โอเชียน วิว พัทยา", loc: ["Pattaya, Chon Buri", "พัทยา ชลบุรี"] },
+  { c: "com", img: "p23_185", sys: "w", en: "Country Complex Tower, Bang Na", th: "อาคารคันทรี่ คอมเพล็กซ์ ทาวเวอร์ บางนา", loc: ["Bangkok", "กรุงเทพฯ"] },
+  { c: "ind", img: "p24_191", sys: "w", en: "Armatura Factory, Praksa", th: "โรงงาน อาร์มาทูร่า แพรกษา", loc: ["Samut Prakan", "สมุทรปราการ"] },
+  { c: "inst", img: "p25_195", sys: "w", en: "Mahamakut Building, Faculty of Science, Chulalongkorn University", th: "ปรับปรุง อาคารมหามกุฏ คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย", loc: ["Bangkok", "กรุงเทพฯ"] }
+];
+/* further references (name only) */
+window.PROJECT_MORE = {
+  health: [["Bangkok Hospital Korat", "โรงพยาบาลกรุงเทพ นครราชสีมา"], ["Chularat 3 International Hospital", "โรงพยาบาลจุฬารัตน์ 3"], ["Bangkok Hospital Phetchaburi", "โรงพยาบาลกรุงเทพ เพชรบุรี"], ["Vibharam Hospital Samut Sakhon", "โรงพยาบาลวิภาราม สมุทรสาคร"], ["Suan Saranrom Hospital, Surat Thani", "โรงพยาบาลสวนสราญรมย์ สุราษฎร์ธานี"], ["Serirak Hospital, Min Buri", "โรงพยาบาลเสรีรักษ์ มีนบุรี"], ["Navavej International Hospital", "โรงพยาบาลนวเวช"], ["Banphaeo Hospital", "โรงพยาบาลบ้านแพ้ว"], ["Wat Saman Rattanaram Hospital", "โรงพยาบาลวัดสมานรัตนาราม"], ["Central Medical Supply Store, Prince of Songkla University", "คลังเวชภัณฑ์กลาง มหาวิทยาลัยสงขลานครินทร์"], ["Rayong Hospital", "โรงพยาบาลระยอง"]],
+  hotel: [["The Maruay Garden Hotel", "โรงแรมมารวย การ์เด้น"], ["The Quarter Sukhumvit 8 by UHG", "โรงแรม เดอะ ควอเตอร์ สุขุมวิท 8"], ["Pattaya Park Beach Resort", "พัทยา ปาร์ค บีช รีสอร์ท"], ["Samui Buri Beach Resort", "สมุยบุรี บีช รีสอร์ท"], ["Ramada Hotel Phetchaburi", "โรงแรมรามาดา เพชรบุรี"], ["Makkha Spa Sukhumvit 15 & Pattaya", "มักขะ สปา สุขุมวิท 15 และพัทยา"]],
+  res: [["Valles Haus (Haus5)", "คอนโดมิเนียม วาลเลส เฮาส์"], ["Eight Thonglor", "เอท ทองหล่อ"], ["Laguna Beach Resort Phase 1–3, Pattaya", "ลากูน่า บีช รีสอร์ท เฟส 1–3 พัทยา"], ["Pure Sunset Beach, Na Jomtien", "เพียว ซันเซ็ท บีช นาจอมเทียน"], ["TC Green Rama 9", "ทีซี กรีน พระราม 9"], ["The Elegance Pattaya", "ดิ เอลเลแกนซ์ พัทยา"], ["Bangkok Boulevard Westgate Station", "บางกอก บูเลอวาร์ด เวสต์เกต สเตชั่น"], ["Maldives Pattaya", "มัลดีฟส์ พัทยา"], ["Medical Staff Dormitory, Phramongkutklao Hospital", "หอพักบุคลากรทางการแพทย์ โรงพยาบาลพระมงกุฎเกล้า"], ["Wongamat Tower, North Pattaya", "วงศ์อมาตย์ ทาวเวอร์ พัทยาเหนือ"], ["Nusasiri Rama 2", "หมู่บ้านณุศาศิริ พระราม 2"], ["Life @ Sukhumvit 65", "ไลฟ์ แอท สุขุมวิท 65"], ["Kasturi @ 49", "คัสตูรี แอท 49"], ["Sansiri Sukhumvit 51", "แสนสิริ สุขุมวิท 51"], ["Cozy Beach Pattaya", "โคซี่ บีช พัทยา"]],
+  com: [["UFM Food Centre", "ยูเอฟเอ็ม ฟู้ด เซ็นเตอร์"], ["Charn Issara Tower II", "อาคารชาญอิสระ ทาวเวอร์ 2"], ["GM Group Building", "อาคารจีเอ็ม กรุ๊ป"], ["Fashion Island Shopping Mall", "ศูนย์การค้าแฟชั่นไอส์แลนด์"], ["Berli Jucker Building, Ekkamai", "อาคารเบอร์ลี่ ยุคเกอร์ เอกมัย"]],
+  ind: [["Prepack Thailand Factory", "โรงงาน พรีแพค ประเทศไทย"], ["Lelon Electronics Factory", "โรงงาน เลลอน อิเล็กทรอนิกส์"], ["Kaiiy (Thailand), Pinthong 6", "โรงงาน ไคอี้ (ประเทศไทย) นิคมฯ ปิ่นทอง 6"], ["Omega Bangna", "โครงการโอเมก้า บางนา"], ["Kai Chang (Thailand) Factory", "โรงงาน ไคชาง (ประเทศไทย)"], ["Siam Kubota Corporation Factory", "โรงงาน สยามคูโบต้าคอร์ปอเรชั่น"], ["HomeWorks Khon Kaen", "โฮมเวิร์ค ขอนแก่น"], ["Thai Fuji Plastic Factory", "โรงงาน ไทย ฟูจิ พลาสติก"], ["CMTW Factory, Wellgrow", "โรงงาน CMTW นิคมฯ เวลโกรว์"], ["TC-39 Factory", "โรงงาน TC-39"], ["T23 Factory", "โรงงาน T23"], ["Jitai Precision", "โรงงาน จีไท พรีซิชั่น"]],
+  inst: [["Medical Office, Armed Forces Logistics Dept.", "สำนักงานแพทย์ กรมส่งกำลังบำรุงทหาร แจ้งวัฒนะ"], ["NIST International School", "โรงเรียนนานาชาตินิสท์"], ["Pharmacy Store, Naresuan University", "คลังยา คณะแพทยศาสตร์ มหาวิทยาลัยนเรศวร"], ["Faculty of Political Science, Chulalongkorn University", "คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย"], ["BTS Green Line (9 stations) PP-R piping", "ระบบท่อน้ำ PP-R รถไฟฟ้า BTS สายสีเขียว 9 สถานี"], ["Army Training Command Building", "อาคารกรมยุทธศึกษาทหารบก"], ["KMUTT", "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี"], ["Sisaket Provincial Court", "ศาลจังหวัดศรีสะเกษ"], ["Surin Provincial Court", "ศาลจังหวัดสุรินทร์"], ["Phitsanulok Municipal Court", "ศาลแขวงพิษณุโลก"], ["Phuket Provincial Public Prosecutor Office", "สำนักงานอัยการจังหวัดภูเก็ต"], ["Assumption College Rama 2", "โรงเรียนอัสสัมชัญ พระราม 2"], ["Faculty of Veterinary Science, Mahidol University", "คณะสัตวแพทยศาสตร์ มหาวิทยาลัยมหิดล"]]
+};

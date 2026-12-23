@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-th="คำนวณ Flow — ARROW PP-R">Flow calculator — ARROW PP-R</title>
+<link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/site.css"><script src="assets/gate.js"></script></head>
+<body data-page="flow" class="bg2">
+<main class="wrap">
+  <div class="toolhead"><h1 data-th="คำนวณ Flow">Flow calculator</h1>
+    <p data-th="หาความเร็วน้ำและแรงดันสูญเสีย แล้วเลือกขนาดท่อที่พอดี">Find water velocity and pressure loss, then pick the right pipe size.</p></div>
+  <div class="tool">
+    <form class="panel sticky" onsubmit="return false">
+      <div class="field"><span class="flabel" data-th="ชนิดท่อ">Pipe</span>
+        <div class="seg" id="sdr"><button type="button" data-v="6">SDR 6 · PN 20</button><button type="button" data-v="11">SDR 11 · PN 10</button></div></div>
+      <div class="field"><span class="flabel" data-th="ขนาดท่อ">Size</span><div class="sizes" id="sizes"></div></div>
+      <div class="field"><div class="seg" id="mode"><button type="button" data-v="q" data-th="รู้อัตราการไหล">I know the flow</button><button type="button" data-v="v" data-th="รู้ความเร็ว">I know the velocity</button></div>
+        <label class="inp"><span class="sr" data-th="ค่า">Value</span><input id="val" type="number" min="0" step="any" inputmode="decimal"><span class="u" id="valU"></span></label>
+        <div class="seg" id="units"></div></div>
+      <div class="field"><span class="flabel" data-th="อุณหภูมิน้ำ">Water temperature</span><div class="seg" id="temp"></div></div>
+      <div class="row2">
+        <div class="field"><label for="len" data-th="ความยาวท่อ">Pipe length</label><div class="inp"><input id="len" type="number" min="0" step="any" placeholder="0"><span class="u">m</span></div></div>
+        <div class="field"><label for="k" data-th="ค่า K ข้อต่อรวม">Fittings, ΣK</label><div class="inp"><input id="k" type="number" min="0" step="any" placeholder="0"></div></div>
+      </div>
+    </form>
+    <div class="stack">
+      <div class="panel"><div class="res"><div id="big"></div><div class="stats" id="stats"></div></div></div>
+      <div class="panel" id="totalP" hidden><h2 data-th="แรงดันสูญเสียทั้งเส้น">Loss over the whole run</h2><div class="kv" id="total"></div></div>
+      <div class="panel"><h2 data-th="เทียบทุกขนาด">Compare every size</h2><p class="sub" id="cmpSub"></p>
+        <div class="row2" style="max-width:420px;margin-bottom:18px">
+          <div class="field"><label for="vmax" data-th="ความเร็วไม่เกิน">Velocity limit</label><div class="inp"><input id="vmax" type="number" min="0" step="any"><span class="u">m/s</span></div></div>
+          <div class="field"><label for="lmax" data-th="แรงดันสูญเสียไม่เกิน">Loss limit</label><div class="inp"><input id="lmax" type="number" min="0" step="any"><span class="u">kPa/m</span></div></div></div>
+        <table class="t" id="cmp"></table></div>
+      <div class="two">
+        <div class="panel"><h2 data-th="กราฟแรงดันสูญเสีย">Pressure loss curve</h2><p class="sub" data-th="ลากบนกราฟเพื่อเปลี่ยนอัตราการไหล">Drag on the chart to change the flow.</p><svg id="chart" viewBox="0 0 460 290" style="width:100%;touch-action:none;cursor:ew-resize"></svg></div>
+        <div class="panel"><h2 data-th="รายละเอียดการคำนวณ">Calculation detail</h2><div class="kv" id="detail"></div></div>
+      </div>
+      <p class="note" data-th="สูตร Darcy–Weisbach ค่า friction factor ของ Churchill ความหยาบผิว 0.007 มม. ใช้สำหรับประมาณการ ผู้ออกแบบต้องตรวจสอบก่อนใช้งานจริง">Darcy–Weisbach with the Churchill friction factor, roughness 0.007 mm. For estimating; the designer must check before use.</p>
+    </div>
+  </div>
+</main>
+<script src="assets/calc.js"></script><script src="assets/site.js"></script><script src="assets/social.js"></script><script src="assets/flow.js"></script>
+</body></html>
