@@ -1,8 +1,8 @@
 /* Asks for name, company, phone and email before a PDF is downloaded, confirms the email with a 6-digit code, then starts the download.
    URL = address of the Google script (tools/lead/README.md). While it is empty the files download straight away, as before. */
 (function () {
-  const SCRIPT = "";                                        // paste the web app address here, https://script.google.com/macros/s/…/exec
-  const URL_ = SCRIPT || window.LEAD_URL || "";
+  const SCRIPT = "https://script.google.com/macros/s/AKfycbzvhtA6gLK-mksFALZu5nRf0_pJNV-Zh32GhBnUY8Du7f5YqR7YlvVnLbgqT771av-SvQ/exec";  // the Google script behind the form (tools/lead/README.md); "" turns the form off
+  const URL_ = window.LEAD_URL || SCRIPT;   // LEAD_URL: only the tests set it, to use a stand-in for Google
   if (!URL_) return;
   const KEY = "arrow_web_lead", $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const mem = { get: () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set: v => { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} } };   // this visit only: gone when the tab closes
