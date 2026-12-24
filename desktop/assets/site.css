@@ -174,6 +174,9 @@ section{position:relative}
 .sizes .chip{min-width:0;padding:8px 2px}
 .res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
 .bigv{font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+/* very large typed numbers wrap instead of widening the page */
+.bigv,.stat b{overflow-wrap:anywhere}.stat,.calc>*,.live>*,.out{min-width:0}.stats .stat{padding:16px 14px}.stat b small,.bigv small{white-space:nowrap}
+@media(max-width:1180px){.res{grid-template-columns:minmax(0,1fr)}}
 .bigv small{font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--muted);margin-left:8px}
 .meter{position:relative;height:10px;border-radius:99px;margin:26px 0 8px;background:linear-gradient(90deg,var(--green) 0 50%,#f0a33a 50% 75%,var(--red) 75%)}
 .meter i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--ink);transform:translate(-50%,-50%);transition:left .35s var(--ease)}
