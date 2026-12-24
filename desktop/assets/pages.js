@@ -3,14 +3,15 @@
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const keep = s => s.replace(/โรงพยาบาล/g, "โรง\u2060พยาบาล").replace(/ประตูน้ำ/g, "ประตู\u2060น้ำ");   // do not break these words across lines
   const DOCS = [
-    ["cover-catalogue.jpg", "ARROW-PPR-Catalogue-2026.pdf", "Catalogue", "แคตตาล็อก", "August 2026, 16 pages, 13 MB", "สิงหาคม 2569, 16 หน้า, 13 MB"],
+    ["cover-catalogue.jpg", "ARROW-PPR-Catalogue-2026.pdf", "PP-R catalogue", "แคตตาล็อก PP-R", "August 2026, 16 pages, 13 MB", "สิงหาคม 2569, 16 หน้า, 13 MB"],
     ["cover-price.jpg", "ARROW-PPR-Price-List-2027.pdf", "Price list", "ใบราคา", "January 2027, 6 pages, 15 MB. Prices exclude VAT", "มกราคม 2570, 6 หน้า, 15 MB ราคายังไม่รวม VAT"],
-    ["cover-projects.jpg", "ARROW-PPR-Project-References-2026.pdf", "Project references", "เล่มผลงาน", "December 2026, 27 pages, 13 MB", "ธันวาคม 2569, 27 หน้า, 13 MB"]];
+    ["cover-projects.jpg", "ARROW-PPR-Project-References-2026.pdf", "Project references", "เล่มผลงาน", "December 2026, 27 pages, 13 MB", "ธันวาคม 2569, 27 หน้า, 13 MB"],
+    ["cover-company.jpg", "ARROW-Syndicate-Catalogue-2026.pdf", "ARROW catalogue", "แคตตาล็อกรวม ARROW", "All product groups. August 2026, 12 pages, 4 MB", "สินค้าทุกกลุ่ม สิงหาคม 2569, 12 หน้า, 4 MB"]];
   const A = window.BASE || "";                             // the mobile version reads files from ../desktop/
   const src = n => `${A}assets/img/projects/${n}.jpg`, PJ = window.PROJECTS || [], CT = window.PROJECT_CATS || [];
   const card = p => `<button class="pj" data-i="${PJ.indexOf(p)}"><div class="im"><img src="${src(p.img)}" alt="" loading="lazy"></div><b>${keep(esc(L(p.en, p.th)))}</b><span>${esc(L(...p.loc))}</span></button>`;
   let cat = "all";
-  function docs() { if ($("docs")) $("docs").innerHTML = DOCS.map(d => `<a class="doc" href="${A}files/${d[1]}" download><div class="cv"><img src="${A}assets/img/${d[0]}" alt=""></div><b>${L(d[2], d[3])}</b><p>${L(d[4], d[5])}</p><span class="link">${L("Download PDF", "ดาวน์โหลด PDF")}</span></a>`).join(""); }
+  function docs() { if ($("docs")) $("docs").innerHTML = DOCS.map(d => `<a class="doc" ${window.LEAD_ON ? `href="#" role="button" data-pdf` : "download href"}="${A}files/${d[1]}"><div class="cv"><img src="${A}assets/img/${d[0]}" alt=""></div><b>${L(d[2], d[3])}</b><p>${L(d[4], d[5])}</p><span class="link">${L("Download PDF", "ดาวน์โหลด PDF")}</span></a>`).join(""); }
   function rail() { if ($("rail")) $("rail").innerHTML = ["p14_107", "p04_23", "p21_159", "p10_67", "p25_195", "p15_119", "p06_37", "p19_145", "p23_185"].map(n => card(PJ.find(p => p.img === n)).replace("<button", "<a href='projects.html'").replace("</button>", "</a>")).join(""); }
   function grid() {
     if (!$("pgrid")) return;

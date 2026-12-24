@@ -89,3 +89,4 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-
 .ordf{height:calc(100svh - var(--nav))}
 /* footer */
 .gfoot{font-size:14px;padding:36px 0 calc(84px + env(safe-area-inset-bottom))}.gfoot .ct{display:grid;gap:2px;margin:14px 0 20px;font-size:17px;font-weight:600;color:var(--ink);justify-items:start}.gfoot .ct a,.gfoot .dv{padding:8px 0}.gfoot .bot{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}.gfoot .dv{text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.leadbox form{padding:22px 20px calc(30px + env(safe-area-inset-bottom))}.leadbox h2{font-size:24px;margin-right:80px}.leadbox .g{gap:14px 12px}.leadbox [data-k=phone],.leadbox [data-k=email]{grid-column:1/-1}.range{width:calc(100% + 40px);max-width:none;margin:0 -20px;border-radius:0}.leadbox .alt button{padding:10px 0}dialog.leadbox{width:100vw;max-height:none}
