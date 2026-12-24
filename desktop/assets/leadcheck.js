@@ -55,7 +55,7 @@ var LeadCheck = (function () {
     var d = {}, err = {}, ok = true, k, r;
     for (k in RULE) { r = RULE[k](f && f[k]); d[k] = r[0]; if (r[1]) { err[k] = r[1]; ok = false; } }
     if (!err.first && !err.last && bare(d.first) === bare(d.last)) { err.last = ["Name and surname are the same", "ชื่อกับนามสกุลซ้ำกัน"]; ok = false; }
-    if (!f || f.agree !== true) { err.agree = ["Tick the box to continue", "ติ๊กยินยอมก่อนดาวน์โหลด"]; ok = false; }
+    ["agree", "news"].forEach(function (k) { if (!f || f[k] !== true) { err[k] = ["Tick this box to download", "ติ๊กช่องนี้ก่อนดาวน์โหลด"]; ok = false; } });
     return { ok: ok, data: d, err: err };
   }
   return { all: all, one: one };
