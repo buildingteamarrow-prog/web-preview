@@ -62,17 +62,17 @@
         const r = Q.life(S.sf, sdr, t, p), y = Math.floor(r.y + 1e-6);
         kv += row(L("Stress in the pipe wall", "ความเค้นในผนังท่อ"), `${p} × (${sdr} − 1) ÷ 20`, fmt(p * (sdr - 1) / 20, 2), "MPa");
         big = r.end ? `${y}+` : y < 1 ? "&lt; 1" : y; sub = L(`At ${t} °C and ${p} bar, all the time`, `ที่ ${t} °C และ ${p} bar ต่อเนื่องตลอดเวลา`);
-        if (r.end && n < 5) sub += "<br>" + L(`The table stops at ${y} years for this temperature.`, `ที่อุณหภูมินี้ ตารางมีค่าถึง ${y} ปี`);
+        if (r.end && n < Q.YEARS.length) sub += "<br>" + L(`The table stops at ${y} years for this temperature.`, `ที่อุณหภูมินี้ ตารางมีค่าถึง ${y} ปี`);
         if (y < 1) msg = al("bad", L("The pressure is too high", "แรงดันสูงเกินไป"), sdr === 11 ? L("Lower the pressure or use SDR 6.", "ลดแรงดัน หรือเปลี่ยนเป็น SDR 6") : L("Lower the pressure or the temperature.", "ลดแรงดัน หรือลดอุณหภูมิ"));
         else if (y < 25 && !r.end) msg = al("warn", L("Shorter than 25 years", "อายุน้อยกว่า 25 ปี"), L("Lower the pressure or temperature for a longer life.", "ลดแรงดันหรืออุณหภูมิ ถ้าต้องการให้ใช้ได้นานขึ้น"));
         big = [big, r.end ? L("years", "ปี") : yr(Math.max(1, y))];
       }
     }
     $("lhero").innerHTML = hero(label, Array.isArray(big) ? big[0] : big, Array.isArray(big) ? big[1] : "", sub, kv, msg);
-    const T = Q.BAR[S.sf][sdr], ks = Object.keys(T).map(Number), cur = okT ? ks.find(k => k >= t) : 0, fx = [];
+    const T = Q.BAR[S.sf][sdr], ks = Object.keys(T).map(Number), cur = okT ? ks.find(k => k >= t) : 0;
     $("lcap").textContent = `${PNAME[S.pipe]} · ${L("safety factor", "ค่าเผื่อความปลอดภัย")} ${S.sf}`;
-    $("lifeT").innerHTML = `<tr><th>${L("Water", "น้ำ")}</th>${Q.YEARS.map(y => `<th>${y} ${yr(y)}</th>`).join("")}</tr>` + ks.map(k => `<tr class="${k === cur ? "on" : ""}${k > max ? " dim" : ""}"><td><b>${k} °C</b></td>${Q.YEARS.map((y, i) => { const f = Q.FIX[[S.sf, sdr, k, y].join("|")]; if (f) fx.push(L(`${k} °C, ${y} ${yr(y)}: ${fmt(f, 1)}`, `${k} °C ${y} ปี: ${fmt(f, 1)}`)); return `<td>${T[k][i] == null ? "–" : fmt(T[k][i], 1) + (f ? "<sup>†</sup>" : "")}</td>`; }).join("")}</tr>`).join("");
-    $("lnote").innerHTML = [max < 95 ? L("Grey rows are above the 60 °C limit of SDR 11 and are for reference only.", "แถวสีเทาเกิน 60 °C ซึ่งเป็นขีดจำกัดของ SDR 11 แสดงไว้อ้างอิงเท่านั้น") : "", fx.length ? L("† Corrected to match DIN 8078, waiting for ARROW to confirm. The printed catalogue shows ", "† ปรับให้ตรงกับ DIN 8078 รอ ARROW ยืนยัน ในแคตตาล็อกพิมพ์ว่า ") + fx.join(", ") + " bar" : ""].filter(Boolean).join("<br>");
+    $("lifeT").innerHTML = `<tr><th>${L("Water", "น้ำ")}</th>${Q.YEARS.map(y => `<th>${y} ${yr(y)}</th>`).join("")}</tr>` + ks.map(k => `<tr class="${k === cur ? "on" : ""}${k > max ? " dim" : ""}"><td><b>${k} °C</b></td>${Q.YEARS.map((y, i) => `<td>${T[k][i] == null ? "–" : fmt(T[k][i], 1)}</td>`).join("")}</tr>`).join("");
+    $("lnote").innerHTML = max < 95 ? L("Grey rows are above the 60 °C limit of SDR 11 and are for reference only.", "แถวสีเทาเกิน 60 °C ซึ่งเป็นขีดจำกัดของ SDR 11 แสดงไว้อ้างอิงเท่านั้น") : "";
   }
   function support() {
     const A = Q.SUP[S.pipe], sz = Object.keys(A).map(Number); if (!sz.includes(S.sod)) S.sod = 110;
@@ -93,10 +93,10 @@
       }
     }
     $("shero").innerHTML = hero(label, big, unit, sub, kv, msg);
-    const solid = S.pipe !== "f", mk = (o, d) => solid && +o === 40 && Q.FIX40[d];
+    const solid = S.pipe !== "f", mk = (o, d) => solid && +o === 40 && Q.FIX40.includes(d);
     $("scap").textContent = PNAME[S.pipe] + L(" · columns are Δt in K", " · หัวคอลัมน์คือ Δt หน่วย K");
     $("supT").innerHTML = `<tr><th>Δt</th>${Q.DT.map(d => `<th>${d}</th>`).join("")}</tr>` + sz.map(o => `<tr data-od="${o}" class="${o === S.sod ? "on" : ""}"><td><b>ø${o}</b>${solid && o === 125 ? "<sup>‡</sup>" : ""}</td>${A[o].map((v, i) => `<td${o === S.sod && i === r.i ? ' class="hit"' : ""}>${v}${mk(o, Q.DT[i]) ? "<sup>†</sup>" : ""}</td>`).join("")}</tr>`).join("");
-    $("snote").innerHTML = !solid ? "" : L("† The printed catalogue shows 110, 110, 100, 95 for ø40. These are the ø50 figures, and at 40–50 K they are wider than at 30 K (100). The ø32 spacing is used until ARROW confirms.", "† ในแคตตาล็อก ø40 พิมพ์ว่า 110, 110, 100, 95 ซึ่งเป็นค่าเดียวกับ ø50 และที่ 40–50 K ห่างกว่าที่ 30 K (100) จึงใช้ระยะของ ø32 ไปก่อน รอ ARROW ยืนยัน") + (sz.includes(125) ? "<br>" + L("‡ ø125 is not in the catalogue table. The ø110 spacing is used.", "‡ ø125 ไม่มีในตารางแคตตาล็อก ใช้ระยะของ ø110") : "");
+    $("snote").innerHTML = !solid ? "" : L("† Corrected value. The printed catalogue shows 110, 110, 100, 95. Use the values here.", "† ค่าที่แก้ไขแล้ว ในแคตตาล็อกพิมพ์ว่า 110, 110, 100, 95 ให้ใช้ค่าในหน้านี้") + (sz.includes(125) ? "<br>" + L("‡ ø125 is not in the catalogue table. The ø110 spacing is used.", "‡ ø125 ไม่มีในตารางแคตตาล็อก ใช้ระยะของ ø110") : "");
   }
   function render() { P.store.set("arrow_web_tech", S); on("tab", S.tab); TABS.forEach(k => $("p-" + k).hidden = k !== S.tab); ({ chem, life, support, ins, paint })[S.tab](); }
   const click = (id, k, n) => $(id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { S[k] = n ? +b.dataset.v : b.dataset.v; render(); } });
